@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>티켓팅 사용법 · 학생용</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body.guide { background: radial-gradient(1200px 700px at 75% 40%, #23264a 0, #0d0e1c 70%); color: #f2f3ff; min-height: 100vh; overflow-x: hidden; }
+  .stage { display: grid; grid-template-columns: minmax(320px, 1fr) auto; gap: clamp(1rem, 4vw, 4rem); align-items: center; max-width: 1400px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem); min-height: 100vh; }
+
+  /* 왼쪽: 설명 */
+  .story { max-width: 560px; }
+  .kicker { color: #9a9dc0; font-weight: 700; letter-spacing: .12em; font-size: .9rem; }
+  .story h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: .3rem 0 1.4rem; color: #fff; }
+  .step-now { position: relative; min-height: 220px; }
+  .step-num { font-size: clamp(4rem, 9vw, 7rem); font-weight: 900; line-height: .9; background: linear-gradient(135deg, #ff3d68, #ff9f1c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step-title { font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 800; margin: .3rem 0 .6rem; color: #fff; letter-spacing: -.02em; }
+  .step-desc { font-size: clamp(1.05rem, 1.7vw, 1.35rem); color: #c9cbe6; line-height: 1.6; }
+  .step-desc b { color: #fff; }
+  .swap-in { animation: swapIn .5s cubic-bezier(.2, .9, .3, 1.1) both; }
+  @keyframes swapIn { from { opacity: 0; transform: translateY(18px); } }
+
+  .steps { list-style: none; padding: 0; margin: 1.6rem 0 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; }
+  .steps li { display: flex; align-items: center; gap: .7rem; padding: .45rem .7rem; border-radius: 12px; cursor: pointer; color: #7d80a6; font-weight: 600; transition: background .2s, color .2s; position: relative; overflow: hidden; }
+  .steps li:hover { background: rgba(255, 255, 255, .05); }
+  .steps li .n { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; background: rgba(255, 255, 255, .07); flex: none; }
+  .steps li.done { color: #b5b8d6; }
+  .steps li.done .n { background: #2b2e52; }
+  .steps li.on { color: #fff; background: rgba(255, 255, 255, .08); }
+  .steps li.on .n { background: linear-gradient(135deg, #ff3d68, #ff7a3d); color: #fff; }
+
+  .ctrl { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .ctrl button { font: inherit; font-weight: 700; border: 1.5px solid #34375e; background: #1a1c33; color: #fff; border-radius: 12px; padding: .55em 1em; cursor: pointer; }
+  .ctrl button:hover { background: #23264a; }
+  .ctrl .home { color: #9a9dc0; text-decoration: none; padding: .55em .6em; }
+
+  /* 오른쪽: 휴대폰 */
+  .phone-slot { position: relative; }
+  .phone { position: relative; width: 380px; height: 790px; border-radius: 54px; padding: 14px; background: linear-gradient(160deg, #3a3d63, #15172b); box-shadow: 0 40px 100px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .08); transform-origin: top left; }
+  .phone::after { content: ''; position: absolute; top: 26px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: #0b0c18; border-radius: 20px; z-index: 30; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--bg); color: var(--ink); }
+  .scroller { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-top: 50px; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .screen .page { padding: .6rem .8rem 2rem; }
+  .screen .student .s-head h1 { font-size: 1.25rem; }
+  .screen .pick-grid { grid-template-columns: 1fr; gap: .55rem; }
+  .screen .pick-card { padding: .7rem .75rem; }
+  .screen .pick-btn { padding: .6em; font-size: 1rem; }
+  .screen .state { padding: .55em; }
+  .screen .banner { font-size: .92rem; }
+  .screen .name-grid { grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+  .screen .name-btn { padding: .6em .2em; font-size: .9rem; }
+  .screen .card { padding: 1rem; }
+
+  /* 손가락 */
+  .finger { position: absolute; left: 0; top: 0; z-index: 50; width: 54px; height: 54px; pointer-events: none; transition: transform .75s cubic-bezier(.45, .05, .2, 1), opacity .3s; opacity: 0; }
+  .finger .dot { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px; border-radius: 50%; background: rgba(255, 255, 255, .35); border: 3px solid #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); transition: transform .12s; }
+  .finger.press .dot { transform: scale(.72); background: rgba(255, 255, 255, .6); }
+  .finger .ripple { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px; border-radius: 50%; border: 3px solid #fff; opacity: 0; }
+  .finger.press .ripple { animation: ripple .6s ease-out; }
+  @keyframes ripple { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+  .pressing { transform: scale(.95) !important; filter: brightness(.92); }
+
+  /* 휴대폰 안 화면 조각 */
+  .ph-toast { position: absolute; left: 14px; right: 14px; bottom: 26px; z-index: 40; padding: .8rem 1rem; border-radius: 14px; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: rise .3s cubic-bezier(.2, .9, .3, 1.2); font-size: .95rem; }
+  .ph-toast.good { background: var(--good); }
+  .ph-toast.bad { background: var(--bad); }
+  .ph-toast.out { opacity: 0; transform: translateY(10px); transition: .4s; }
+  .ph-dialog { position: absolute; inset: 0; z-index: 35; background: rgba(15, 16, 35, .45); display: grid; place-items: center; animation: fade .2s; }
+  .ph-dialog .box { background: #fff; border-radius: 18px; width: 82%; padding: 1.2rem 1rem .8rem; text-align: center; animation: rise .25s cubic-bezier(.2, .9, .3, 1.2); }
+  .ph-dialog .box p { font-size: 1.1rem; font-weight: 700; margin: .2rem 0 1rem; }
+  .ph-dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .ph-dialog button { font: inherit; font-weight: 700; padding: .7em; border-radius: 12px; border: 0; background: #eef0f7; }
+  .ph-dialog button.ok { background: var(--primary); color: #fff; }
+  .ring { box-shadow: 0 0 0 3px var(--bad), 0 0 0 9px rgba(229, 56, 79, .2), var(--shadow) !important; opacity: 1 !important; animation: ringPulse 1s ease-in-out infinite; }
+  @keyframes ringPulse { 50% { box-shadow: 0 0 0 3px var(--bad), 0 0 0 14px rgba(229, 56, 79, .08), var(--shadow); } }
+  .shake { animation: shake .45s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  .ph-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
+  .ph-confetti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: fall 1.8s cubic-bezier(.3, .7, .5, 1) forwards; }
+  .screen .full-cd { min-height: 100%; height: 100%; }
+
+  /* 카메라 장면 */
+  .cam { position: absolute; inset: 0; background: #1b1c22; overflow: hidden; }
+  .cam .tv { position: absolute; left: 50%; top: 46%; width: 300px; transform: translate(-50%, -50%) rotate(-3deg); background: #0d0e1c; border: 10px solid #26283a; border-radius: 12px; padding: 14px; color: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); animation: camDrift 3s ease-in-out infinite alternate; }
+  @keyframes camDrift { to { transform: translate(-50%, -52%) rotate(-1deg) scale(1.04); } }
+  .cam .tv .t { font-weight: 800; font-size: .9rem; margin-bottom: .5rem; }
+  .cam .tv .qr { background: #fff; border-radius: 6px; padding: 6px; width: 150px; margin: 0 auto; }
+  .cam .tv .qr svg { display: block; width: 100%; height: auto; }
+  .cam .tv .code { text-align: center; font-weight: 900; letter-spacing: .15em; margin-top: .4rem; font-family: ui-monospace, Menlo, monospace; }
+  .cam .frame { position: absolute; left: 50%; top: 46%; width: 210px; height: 210px; transform: translate(-50%, -50%); }
+  .cam .frame i { position: absolute; width: 36px; height: 36px; border: 5px solid #ffd60a; }
+  .cam .frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+  .cam .frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+  .cam .frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+  .cam .frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+  .cam .scan { position: absolute; left: 8px; right: 8px; height: 3px; background: #ffd60a; box-shadow: 0 0 14px #ffd60a; animation: scan 1.4s ease-in-out infinite alternate; }
+  @keyframes scan { from { top: 10px; } to { top: 196px; } }
+  .cam .shutter { position: absolute; bottom: 40px; left: 50%; width: 66px; height: 66px; margin-left: -33px; border-radius: 50%; border: 5px solid #fff; }
+  .cam .hint { position: absolute; top: 70px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+  .cam .pill-link { position: absolute; top: 120px; left: 16px; right: 16px; background: rgba(255, 255, 255, .95); border-radius: 16px; padding: .75rem 1rem; display: flex; gap: .7rem; align-items: center; animation: rise .35s cubic-bezier(.2, .9, .3, 1.2); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  .cam .pill-link .ic { font-size: 1.5rem; }
+  .cam .pill-link b { display: block; font-size: .95rem; }
+  .cam .pill-link small { color: var(--muted); }
+
+  .tips { display: grid; gap: .6rem; margin-top: 1rem; }
+  .tip { background: rgba(255, 255, 255, .06); border-radius: 14px; padding: .6rem .9rem; color: #d6d8f0; font-size: .98rem; }
+  .tip:nth-child(1) { animation: swapIn .5s .6s both; } .tip:nth-child(2) { animation: swapIn .5s 1s both; } .tip:nth-child(3) { animation: swapIn .5s 1.4s both; }
+  .tip b { color: #fff; }
+
+  body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; padding: .8rem 1rem 1.2rem; gap: .8rem; min-height: 0; align-content: start; }
+    .story { display: contents; }
+    .kicker, .story h1, .steps { display: none; }
+    .step-now { min-height: 0; order: 1; }
+    .step-now .swap-in { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; }
+    .step-num { font-size: 3.2rem; grid-row: span 1; }
+    .step-title { font-size: 1.5rem; margin: 0; }
+    .step-desc { grid-column: 1 / -1; font-size: 1rem; margin-top: .3rem; }
+    .tips { grid-column: 1 / -1; }
+    .tip { font-size: .9rem; }
+    .phone-slot { order: 2; justify-self: center; }
+    .ctrl { order: 3; justify-content: center; }
+  }
+</style>
+</head>
+<body class="guide">
+  <main class="stage">
+    <section class="story">
+      <div class="kicker">🎟️ 선착순 티켓팅 · 학생용 사용법</div>
+      <h1>휴대폰으로 이렇게 신청해요</h1>
+      <div class="step-now" id="now"></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="ctrl">
+        <button id="prev" title="이전 (←)">◀ 이전</button>
+        <button id="play" title="멈춤/재생 (스페이스)">⏸ 멈춤</button>
+        <button id="next" title="다음 (→)">다음 ▶</button>
+        <a class="home" href="./">← 티켓팅 첫 화면</a>
+      </div>
+    </section>
+    <div class="phone-slot" id="slot">
+      <div class="phone" id="phone">
+        <div class="screen" id="screen"><div class="scroller" id="scroller"></div></div>
+        <div class="finger" id="finger"><span class="ripple"></span><span class="dot"></span></div>
+      </div>
+    </div>
+  </main>
+
+<script src="js/vendor/qrcode.js"></script>
+<script>
+/* ---------- 설명 단계 ---------- */
+const STEPS = [
+  { t: 'QR 코드 찍기', d: '교실 TV에 뜬 <b>QR 코드</b>를 휴대폰 카메라로 찍고, 뜨는 주소를 눌러 들어가요.' },
+  { t: '내 이름 누르기', d: '명단에서 <b>내 이름</b>을 누르고 <b>확인</b>! 🔒 표시는 이미 들어온 이름이라 누를 수 없어요.' },
+  { t: '기다리기', d: '선생님이 시작하기 전에는 버튼이 <b>잠겨 있어요</b>. 화면을 켜 둔 채 기다려요.' },
+  { t: '카운트다운', d: '선생님이 시작하면 <b>5, 4, 3, 2, 1</b>… 손가락 준비!' },
+  { t: '3교시 과 누르기', d: '원하는 과의 <b>신청하기</b>를 누르면 끝! <b>먼저 누른 사람</b>이 자리를 가져가요. 다른 친구 이름도 실시간으로 떠요.' },
+  { t: '같은 과는 한 번만', d: '자동으로 <b>4교시</b>로 넘어가요. 3교시에 한 과는 <b>4교시에 다시 고를 수 없어요</b>.' },
+  { t: '마감이면 다른 과', d: '한 발 늦으면 <b>“방금 마감됐어요”</b>가 떠요. 당황하지 말고 <b>남은 과</b>를 바로 눌러요.' },
+  { t: '신청 완료!', d: '위쪽에 <b>3교시·4교시</b> 과가 모두 뜨면 끝이에요. 결과는 TV 현황판에서도 보여요.',
+    tips: ['🔒 <b>내 이름이 잠겨 있으면</b> 선생님께 말씀드리세요.', '🙋 <b>고를 수 있는 자리가 없으면</b> 선생님이 정해 줘요. 걱정 마세요!', '📵 신청 중에 <b>창을 닫거나 새로고침하지</b> 마세요.'] },
+];
+
+/* ---------- 가짜 데이터 ---------- */
+const ME = '12번';
+const DEPTS = [
+  { id: 'sports', name: '스포츠비즈니스과', color: '#ff5a5f' },
+  { id: 'child', name: '아동가족과', color: '#ff9f1c' },
+  { id: 'psy', name: '심리학과', color: '#2ec4b6' },
+  { id: 'robot', name: '로봇공학과', color: '#3a86ff' },
+  { id: 'cyber', name: '사이버보안과', color: '#8338ec' },
+  { id: 'edu', name: '교육학과', color: '#06a77d' },
+];
+const CAP = { sports: 4, child: 5, psy: 4, robot: 5, cyber: 5, edu: 4 };
+const PERIODS = [{ id: 'p3', name: '3교시' }, { id: 'p4', name: '4교시' }];
+const ROSTER = Array.from({ length: 28 }, (_, i) => `${i + 1}번`);
+const dept = (id) => DEPTS.find((d) => d.id === id);
+
+/* ---------- 엔진 ---------- */
+const $ = (id) => document.getElementById(id);
+const scroller = $('scroller');
+const screenEl = $('screen');
+const finger = $('finger');
+const phone = $('phone');
+let token = 0;
+let paused = false;
+let current = 0;
+let stepStart = 0;
+const ABORT = Symbol('abort');
+
+function sleep(ms) {
+  const my = token;
+  return new Promise((res, rej) => {
+    let left = ms;
+    let last = performance.now();
+    const tick = (now) => {
+      if (my !== token) return rej(ABORT);
+      if (!paused) left -= now - last;
+      last = now;
+      left <= 0 ? res() : requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function fit() {
+  const slot = $('slot');
+  const narrow = innerWidth <= 900;
+  const s = Math.min(1, (innerHeight - (narrow ? 300 : 60)) / 790, (innerWidth - 32) / 380);
+  const scale = Math.max(.5, s);
+  phone.style.transform = `scale(${scale})`;
+  slot.style.width = `${380 * scale}px`;
+  slot.style.height = `${790 * scale}px`;
+  phone.dataset.scale = scale;
+}
+addEventListener('resize', fit);
+
+function rel(el) {
+  const s = Number(phone.dataset.scale || 1);
+  const pr = phone.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return { x: (r.left - pr.left + r.width / 2) / s, y: (r.top - pr.top + r.height / 2) / s };
+}
+async function moveTo(sel, { dy = 0 } = {}) {
+  const el = typeof sel === 'string' ? screenEl.querySelector(sel) : sel;
+  if (!el) return null;
+  await scrollIntoView(el);
+  const p = rel(el);
+  if (finger.style.opacity !== '1') {
+    // 숨어 있던 손가락은 목표 아래쪽에서 살짝 올라오며 나타남
+    finger.style.transition = 'none';
+    finger.style.transform = `translate(${p.x - 27 + 40}px, ${p.y - 27 + dy + 90}px)`;
+    void finger.offsetWidth;
+    finger.style.transition = '';
+  }
+  finger.style.opacity = 1;
+  finger.style.transform = `translate(${p.x - 27}px, ${p.y - 27 + dy}px)`;
+  await sleep(850);
+  return el;
+}
+async function tap(sel) {
+  const el = await moveTo(sel);
+  if (!el) return null;
+  finger.classList.add('press');
+  el.classList.add('pressing');
+  await sleep(180);
+  el.classList.remove('pressing');
+  await sleep(120);
+  finger.classList.remove('press');
+  return el;
+}
+const hideFinger = () => { finger.style.opacity = 0; };
+async function scrollIntoView(el) {
+  const sr = scroller.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const s = Number(phone.dataset.scale || 1);
+  const top = (r.top - sr.top) / s;
+  const bottom = (r.bottom - sr.top) / s;
+  const h = sr.height / s;
+  if (top < 70 || bottom > h - 90) {
+    scroller.scrollTo({ top: scroller.scrollTop + top - h * 0.35, behavior: 'smooth' });
+    await sleep(550);
+  }
+}
+function phToast(html, kind) {
+  screenEl.querySelectorAll('.ph-toast').forEach((t) => t.remove());
+  const el = document.createElement('div');
+  el.className = `ph-toast ${kind}`;
+  el.innerHTML = html;
+  screenEl.appendChild(el);
+  setTimeout(() => el.classList.add('out'), 2400);
+  setTimeout(() => el.remove(), 2900);
+}
+function phConfetti() {
+  const w = document.createElement('div');
+  w.className = 'ph-confetti';
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement('i');
+    s.style.left = `${Math.random() * 100}%`;
+    s.style.background = DEPTS[i % DEPTS.length].color;
+    s.style.animationDelay = `${Math.random() * .3}s`;
+    s.style.setProperty('--dx', `${(Math.random() - .5) * 160}px`);
+    s.style.setProperty('--r', `${Math.random() * 720}deg`);
+    w.appendChild(s);
+  }
+  screenEl.appendChild(w);
+  setTimeout(() => w.remove(), 2200);
+}
+function clearScreen() {
+  screenEl.querySelectorAll('.ph-toast, .ph-dialog, .ph-confetti, .cam').forEach((e) => e.remove());
+  scroller.innerHTML = '';
+  scroller.scrollTop = 0;
+}
+
+/* ---------- 학생 화면 그리기 (실제 앱과 같은 모양) ---------- */
+let S;
+const seen = new Set();
+function fresh(phase = 'ready') {
+  seen.clear();
+  const z = () => Object.fromEntries(DEPTS.map((d) => [d.id, []]));
+  S = { phase, tab: 'p3', mine: { p3: null, p4: null }, seats: { p3: z(), p4: z() }, ring: null };
+}
+function addSeat(p, d, name) { if (!S.seats[p][d].includes(name) && S.seats[p][d].length < CAP[d]) S.seats[p][d].push(name); }
+function draw() {
+  const live = S.phase === 'live';
+  const allDone = PERIODS.every((p) => S.mine[p.id]);
+  let banner = '';
+  if (S.phase === 'ready') banner = '<div class="banner wait"><div class="pulse">🎟️</div><div><b>곧 시작해요</b><br><span class="muted">선생님이 시작 버튼을 누르면 버튼이 열려요. 화면을 켜 두세요!</span></div></div>';
+  if (live && allDone) banner = '<div class="banner done">🎉 신청 완료! 수고했어요</div>';
+  if (live && !allDone) banner = '<div class="banner live">⚡ 지금 신청하세요! 먼저 누른 사람이 가져가요</div>';
+  const summary = `<div class="my-sum">${PERIODS.map((p) => {
+    const d = S.mine[p.id] && dept(S.mine[p.id]);
+    return `<div class="my-item ${d ? 'ok pop' : ''}" style="${d ? `--c:${d.color}` : ''}"><span>${p.name}</span><b>${d ? d.name : '아직'}</b></div>`;
+  }).join('')}</div>`;
+  const tab = S.tab;
+  const other = PERIODS.filter((p) => p.id !== tab).map((p) => S.mine[p.id]).filter(Boolean);
+  const cards = DEPTS.map((d) => {
+    const list = S.seats[tab][d.id];
+    const cap = CAP[d.id];
+    const left = cap - list.length;
+    const isMine = S.mine[tab] === d.id;
+    let btn; let cls = '';
+    if (isMine) { btn = '<span class="state mine">✅ 내 자리</span>'; cls = 'mine'; }
+    else if (S.mine[tab]) { btn = '<span class="state">이 교시는 신청 완료</span>'; cls = 'dim'; }
+    else if (other.includes(d.id)) { btn = '<span class="state">다른 교시에 이미 신청</span>'; cls = 'dim'; }
+    else if (!left) { btn = '<span class="state">마감</span>'; cls = 'full'; }
+    else if (!live) btn = '<button class="pick-btn" disabled>대기 중</button>';
+    else btn = '<button class="pick-btn">신청하기</button>';
+    const chips = list.map((n) => {
+      const k = `${tab}/${d.id}/${n}`;
+      const isNew = !seen.has(k);
+      seen.add(k);
+      return `<span class="chip ${n === ME ? 'me' : ''} ${isNew ? 'pop' : ''}">${n}</span>`;
+    }).join('');
+    return `<article class="pick-card ${cls} ${S.ring === d.id ? 'ring' : ''}" data-d="${d.id}" style="--c:${d.color}">
+      <div class="pc-top"><b>${d.name}</b><span class="left ${left ? '' : 'zero'}">${left ? `${left}자리 남음` : '0자리'}</span></div>
+      <div class="bar"><i style="width:${(list.length / cap) * 100}%"></i></div>
+      <div class="chips">${chips || '<span class="muted small">아직 아무도 없어요</span>'}</div>
+      <div class="pc-btn">${btn}</div></article>`;
+  }).join('');
+  const st = scroller.scrollTop;
+  scroller.innerHTML = `<main class="page narrow student">
+    <header class="s-head"><div class="row between"><div class="room-code">방 <b>K7QX</b> <span class="conn on">●</span></div>
+      <span class="link small">${ME} · 내가 아니에요</span></div><h1>진로 체험 티켓팅</h1></header>
+    ${banner}${summary}
+    <nav class="tabs">${PERIODS.map((p) => `<button class="tab ${p.id === tab ? 'on' : ''}" data-p="${p.id}">${p.name} ${S.mine[p.id] ? '✅' : ''}</button>`).join('')}</nav>
+    <h2 class="tab-title">${PERIODS.find((p) => p.id === tab).name} 신청 <small class="muted">· 같은 과는 한 번만</small></h2>
+    <div class="pick-grid">${cards}</div></main>`;
+  scroller.scrollTop = st;
+  // 요약 칸 pop은 한 번만
+  scroller.querySelectorAll('.my-item.pop').forEach((el) => {
+    const k = `sum/${el.textContent}`;
+    if (seen.has(k)) el.classList.remove('pop'); else seen.add(k);
+  });
+}
+const btnOf = (d) => `.pick-card[data-d="${d}"] .pick-btn`;
+
+/* 다른 친구들이 자리를 가져가는 모습 */
+async function others(p, list, gap = 260) {
+  for (const [d, n] of list) { addSeat(p, d, n); draw(); await sleep(gap); }
+}
+
+/* ---------- 장면 ---------- */
+const SCENES = [
+  // 1. QR
+  async () => {
+    clearScreen(); hideFinger();
+    const cam = document.createElement('div');
+    cam.className = 'cam';
+    const q = window.qrcode ? (() => { const x = qrcode(0, 'M'); x.addData('https://kdynt17.github.io/timeattack/#/s/K7QX'); x.make(); return x.createSvgTag({ cellSize: 4, margin: 1, scalable: true }); })() : '';
+    cam.innerHTML = `<div class="tv"><div class="t">진로 체험 티켓팅</div><div class="qr">${q}</div><div class="code">K7QX</div></div>
+      <div class="frame"><i></i><i></i><i></i><i></i><div class="scan"></div></div>
+      <div class="hint">📷 카메라를 QR에 비춰요</div><div class="shutter"></div>`;
+    screenEl.appendChild(cam);
+    await sleep(2600);
+    const pill = document.createElement('div');
+    pill.className = 'pill-link';
+    pill.innerHTML = '<span class="ic">🌐</span><div><b>kdynt17.github.io 열기</b><small>티켓팅 · 방 K7QX</small></div>';
+    cam.appendChild(pill);
+    await sleep(900);
+    await tap(pill);
+    await sleep(500);
+  },
+  // 2. 이름
+  async () => {
+    clearScreen(); hideFinger();
+    const taken = new Set(['3번', '5번', '8번', '9번', '14번', '17번', '21번', '26번']);
+    scroller.innerHTML = `<main class="page narrow student"><header class="s-head"><div class="room-code">방 <b>K7QX</b></div><h1>진로 체험 티켓팅</h1></header>
+      <div class="card"><h3>내 이름을 눌러 주세요</h3><div class="name-grid">${ROSTER.map((n) => `<button class="name-btn" data-n="${n}" ${taken.has(n) ? 'disabled' : ''}>${n}${taken.has(n) ? ' <small>🔒</small>' : ''}</button>`).join('')}</div>
+      <p class="muted small">🔒 표시는 이미 다른 기기에서 들어온 이름이에요.</p></div></main>`;
+    await sleep(900);
+    await moveTo('[data-n="9번"]');
+    await sleep(500);
+    await tap('[data-n="12번"]');
+    const dlg = document.createElement('div');
+    dlg.className = 'ph-dialog';
+    dlg.innerHTML = `<div class="box"><p>${ME} 맞나요?</p><div class="row"><button>취소</button><button class="ok">확인</button></div></div>`;
+    screenEl.appendChild(dlg);
+    await sleep(900);
+    await tap(dlg.querySelector('.ok'));
+    dlg.remove();
+    await sleep(300);
+  },
+  // 3. 대기
+  async () => {
+    clearScreen(); hideFinger(); fresh('ready'); draw();
+    await sleep(1600);
+    const el = await tap(btnOf('robot'));
+    el?.closest('.pick-card').classList.add('shake');
+    await sleep(700);
+    hideFinger();
+    scroller.scrollTo({ top: 0, behavior: 'smooth' });
+    await sleep(1800);
+  },
+  // 4. 카운트다운
+  async () => {
+    clearScreen(); hideFinger();
+    scroller.innerHTML = `<main class="full-cd"><div class="countdown"><div class="cd-label">곧 시작합니다</div><div class="cd-num tick" id="cd">5</div><div class="cd-sub">손가락 준비! 🖐️</div></div><div class="me-name">👋 ${ME}</div></main>`;
+    for (let n = 5; n >= 1; n--) {
+      const el = $('cd');
+      el.textContent = n;
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+      await sleep(1000);
+    }
+  },
+  // 5. 3교시 신청
+  async () => {
+    clearScreen(); hideFinger(); fresh('live'); draw();
+    await sleep(500);
+    const mover = moveTo(btnOf('robot'));
+    await others('p3', [['robot', '4번'], ['cyber', '20번'], ['robot', '19번'], ['psy', '27번']], 200);
+    await mover;
+    await tap(btnOf('robot'));
+    addSeat('p3', 'robot', ME); S.mine.p3 = 'robot'; draw();
+    phToast('🎉 3교시 <b>로봇공학과</b> 성공! (3번째)', 'good'); phConfetti();
+    await sleep(600);
+    await others('p3', [['robot', '1번'], ['sports', '16번'], ['robot', '25번'], ['child', '23번']], 280);
+    hideFinger();
+    await sleep(1400);
+  },
+  // 6. 4교시 · 같은 과 금지
+  async () => {
+    clearScreen(); hideFinger(); fresh('live');
+    for (const [d, n] of [['robot', '4번'], ['robot', '19번'], ['robot', ME], ['robot', '1번'], ['robot', '25번'], ['cyber', '20번'], ['psy', '27번'], ['sports', '16번'], ['child', '23번']]) addSeat('p3', d, n);
+    S.mine.p3 = 'robot';
+    S.tab = 'p3'; draw();
+    await sleep(700);
+    await tap('.tab[data-p="p4"]');
+    S.tab = 'p4';
+    for (const [d, n] of [['cyber', '10번'], ['cyber', '6번'], ['robot', '18번'], ['child', '2번']]) addSeat('p4', d, n);
+    draw();
+    await sleep(700);
+    S.ring = 'robot'; draw();
+    await moveTo('.pick-card[data-d="robot"] .state');
+    await sleep(2600);
+    S.ring = null; draw();
+    hideFinger();
+    await sleep(400);
+  },
+  // 7. 마감이면 다른 과
+  async () => {
+    clearScreen(); hideFinger(); fresh('live');
+    for (const [d, n] of [['robot', '4번'], ['robot', ME], ['cyber', '20번']]) addSeat('p3', d, n);
+    S.mine.p3 = 'robot';
+    S.tab = 'p4';
+    for (const [d, n] of [['cyber', '10번'], ['cyber', '6번'], ['cyber', '19번'], ['cyber', '1번'], ['robot', '18번'], ['child', '2번'], ['psy', '26번']]) addSeat('p4', d, n);
+    draw();
+    await sleep(500);
+    await moveTo(btnOf('cyber'));
+    await sleep(250);
+    // 누르기 직전에 마지막 자리를 친구가 가져감
+    addSeat('p4', 'cyber', '13번'); draw();
+    finger.classList.add('press'); await sleep(250); finger.classList.remove('press');
+    phToast('😢 아쉽게도 방금 마감됐어요. 다른 과를 골라 주세요!', 'bad');
+    scroller.querySelector('.pick-card[data-d="cyber"]')?.classList.add('shake');
+    await sleep(1600);
+    await tap(btnOf('psy'));
+    addSeat('p4', 'psy', ME); S.mine.p4 = 'psy'; draw();
+    phToast('🎉 4교시 <b>심리학과</b> 성공! (2번째)', 'good'); phConfetti();
+    hideFinger();
+    await sleep(2200);
+  },
+  // 8. 완료
+  async () => {
+    clearScreen(); hideFinger(); fresh('live');
+    for (const [d, n] of [['robot', '4번'], ['robot', ME], ['cyber', '20번']]) addSeat('p3', d, n);
+    for (const [d, n] of [['psy', '26번'], ['psy', ME], ['cyber', '13번']]) addSeat('p4', d, n);
+    S.mine = { p3: 'robot', p4: 'psy' };
+    S.tab = 'p4'; draw();
+    phConfetti();
+    await sleep(1800);
+    const sum = scroller.querySelector('.my-sum');
+    if (sum) { await moveTo(sum, { dy: 10 }); }
+    await sleep(3600);
+    hideFinger();
+    await sleep(1200);
+  },
+];
+
+/* ---------- 화면 왼쪽 ---------- */
+function paintStory(i) {
+  const s = STEPS[i];
+  $('now').innerHTML = `<div class="swap-in"><div class="step-num">${i + 1}</div><div class="step-title">${s.t}</div><div class="step-desc">${s.d}</div>
+    ${s.tips ? `<div class="tips">${s.tips.map((t) => `<div class="tip">${t}</div>`).join('')}</div>` : ''}</div>`;
+  $('steps').innerHTML = STEPS.map((x, j) => `<li class="${j === i ? 'on' : j < i ? 'done' : ''}" data-i="${j}"><span class="n">${j < i ? '✓' : j + 1}</span>${x.t}</li>`).join('');
+}
+
+async function run(i) {
+  token++;
+  const my = token;
+  current = (i + STEPS.length) % STEPS.length;
+  finger.classList.remove('press');
+  paintStory(current);
+  stepStart = performance.now();
+  try {
+    await SCENES[current]();
+    if (my !== token) return;
+    await sleep(500);
+    run(current + 1);
+  } catch (e) {
+    if (e !== ABORT) console.error(e);
+  }
+}
+
+$('steps').addEventListener('click', (e) => { const li = e.target.closest('[data-i]'); if (li) run(Number(li.dataset.i)); });
+$('prev').onclick = () => run(current - 1);
+$('next').onclick = () => run(current + 1);
+const togglePlay = () => {
+  paused = !paused;
+  document.body.classList.toggle('paused', paused);
+  $('play').textContent = paused ? '▶ 재생' : '⏸ 멈춤';
+};
+$('play').onclick = togglePlay;
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') run(current + 1);
+  if (e.key === 'ArrowLeft') run(current - 1);
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+});
+
+fit();
+const start = Number(new URLSearchParams(location.search).get('step') || 1) - 1;
+run(Math.max(0, Math.min(STEPS.length - 1, start)));
+</script>
+</body>
+</html>

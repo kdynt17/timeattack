@@ -22,7 +22,7 @@ const DEFAULT_CONFIG = () => {
     periods: [{ id: 'p3', name: '3교시' }, { id: 'p4', name: '4교시' }],
     depts,
     cap: { p3: { ...seats }, p4: { ...seats } },
-    roster: Array.from({ length: 27 }, (_, i) => `${i + 1}번`),
+    roster: Array.from({ length: 28 }, (_, i) => `${i + 1}번`),
     noRepeat: true,
     countdown: 5,
   };
@@ -259,6 +259,7 @@ function viewHome() {
       <button class="home-card" data-act="join"><span>🙋</span><b>학생</b><small>방 코드로 들어가기</small></button>
       <button class="home-card" data-act="board"><span>📺</span><b>현황판</b><small>교실 TV·프로젝터용</small></button>
     </div>
+    <p><a class="btn" href="guide.html">📖 학생용 사용법 보기 (움직이는 설명)</a></p>
     <div class="db-line">저장소: ${dbLabel} <button class="link" data-act="db">바꾸기</button></div>
   </main>`;
   $app.onclick = (e) => {
@@ -319,7 +320,7 @@ function viewTeacherHome() {
       <label class="field"><span>제목</span><input id="t-title" value="진로 체험 티켓팅"></label>
       <label class="field"><span>선생님 비밀번호 <small class="muted">(선택 · 다른 기기에서 관리 화면 열 때)</small></span><input id="t-pin" inputmode="numeric" placeholder="예: 1234"></label>
       ${rooms.length ? `<label class="field"><span>설정 가져오기</span><select id="t-from">
-        <option value="">기본값 (3교시·4교시, 6개 과, 27명)</option>
+        <option value="">기본값 (3교시·4교시, 6개 과, 28명)</option>
         ${rooms.map((r) => `<option value="${esc(r.code)}">${esc(r.title)} (${esc(r.code)}) 의 설정 복사</option>`).join('')}
       </select></label>` : ''}
       <button class="btn primary big" data-act="create">방 만들기</button>
@@ -738,7 +739,7 @@ function openSettings(code, R) {
       const n = Number(prompt('학생 수는 몇 명인가요?', draft.roster.length || 27));
       if (n > 0) draft.roster = Array.from({ length: Math.min(n, 200) }, (_, i) => `${i + 1}번`);
     }
-    if (a === 'defaults' && confirm('기본값(3·4교시, 6개 과, 27명)으로 되돌릴까요?')) {
+    if (a === 'defaults' && confirm('기본값(3·4교시, 6개 과, 28명)으로 되돌릴까요?')) {
       const d = DEFAULT_CONFIG();
       Object.assign(draft, { ...d, title: draft.title, pinHash: draft.pinHash });
     }
@@ -805,6 +806,7 @@ function viewStudent(code) {
       <header class="s-head"><div class="room-code">방 <b>${esc(code)}</b></div><h1>${esc(C.title)}</h1></header>
       <div class="card">
         <h3>내 이름을 눌러 주세요</h3>
+        <p class="small"><a href="guide.html" target="_blank">📖 처음이에요? 사용법 보기</a></p>
         ${C.roster.length ? `<div class="name-grid">${C.roster.map((n) => {
       const taken = !!R.students[sidOf(n)]?.device;
       return `<button class="name-btn" data-act="pick-name" data-name="${esc(n)}" ${taken ? 'disabled' : ''}>${esc(n)}${taken ? ' <small>🔒</small>' : ''}</button>`;
