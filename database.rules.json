@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "timeattack": {
+      "$room": {
+        ".read": "$room.length <= 8",
+        ".write": "$room.length <= 8",
+        "students": {
+          "$sid": {
+            ".validate": "$sid.length <= 60"
+          }
+        },
+        "seats": {
+          "$period": {
+            "$dept": {
+              "$sid": {
+                ".validate": "newData.hasChild('name') && newData.child('name').isString() && newData.child('name').val().length <= 60"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
