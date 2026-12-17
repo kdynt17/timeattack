@@ -21,7 +21,7 @@
 ## 데이터베이스 (무료) 연결하기
 
 여러 휴대폰이 같은 자리를 실시간으로 나누려면 **Firebase Realtime Database**(무료 Spark 요금제)를 씁니다.
-동시 접속 100명, 저장 1GB까지 무료라서 한 반(28명)에는 충분합니다.
+동시 접속 100명, 저장 1GB까지 무료라서 한 반(27명)에는 충분합니다.
 
 1. <https://console.firebase.google.com> 에서 **프로젝트 추가** (Google 애널리틱스는 꺼도 됩니다).
 2. 왼쪽 메뉴 **빌드 → Realtime Database → 데이터베이스 만들기**

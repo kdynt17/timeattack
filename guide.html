@@ -178,7 +178,7 @@ const DEPTS = [
 ];
 const CAP = { sports: 4, child: 5, psy: 4, robot: 5, cyber: 5, edu: 4 };
 const PERIODS = [{ id: 'p3', name: '3교시' }, { id: 'p4', name: '4교시' }];
-const ROSTER = Array.from({ length: 28 }, (_, i) => `${i + 1}번`);
+const ROSTER = Array.from({ length: 28 }, (_, i) => `${i + 1}번`).filter((n) => n !== '5번');
 const dept = (id) => DEPTS.find((d) => d.id === id);
 
 /* ---------- 엔진 ---------- */
@@ -389,7 +389,7 @@ const SCENES = [
   // 2. 이름
   async () => {
     clearScreen(); hideFinger();
-    const taken = new Set(['3번', '5번', '8번', '9번', '14번', '17번', '21번', '26번']);
+    const taken = new Set(['3번', '7번', '8번', '9번', '14번', '17번', '21번', '26번']);
     scroller.innerHTML = `<main class="page narrow student"><header class="s-head"><div class="room-code">방 <b>K7QX</b></div><h1>진로 체험 티켓팅</h1></header>
       <div class="card"><h3>내 이름을 눌러 주세요</h3><div class="name-grid">${ROSTER.map((n) => `<button class="name-btn" data-n="${n}" ${taken.has(n) ? 'disabled' : ''}>${n}${taken.has(n) ? ' <small>🔒</small>' : ''}</button>`).join('')}</div>
       <p class="muted small">🔒 표시는 이미 다른 기기에서 들어온 이름이에요.</p></div></main>`;
